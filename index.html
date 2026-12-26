@@ -421,43 +421,44 @@ canvas{display:block;width:100%;height:230px}
 <script>
 /* ======================= DATA — updated every payday ======================= */
 const D = {
-  updated:"2026-12-18", updatedBS:"18 Dec 2026",
+  updated:"2026-12-26", updatedBS:"Poush 11, 2083",
   goal:500000, deadline:"2027-03-15", deadlineBS:"Chaitra week 1",
   paydays:[
     {bs:"Asoj 29",   add:149543, bal:327697, s:"a"},
     {bs:"Kartik 29", add:23970,  bal:336266, s:"a"},
     {bs:"Nov 19 reset", lbl:"19N", add:-16523, bal:320742, s:"a", note:"Credit card, bills and Khalti top-up"},
     {bs:"Mangsir 16", lbl:"M16", add:44127, bal:364869, s:"a"},
-    {bs:"Mangsir 29",add:-11315, bal:353554, s:"a", note:"Mangsir spending, net of the payday deposit"},
-    {bs:"Poush 29",  add:26249,  bal:379803, s:"p"},
-    {bs:"Magh 29",   add:14249,  bal:394052, s:"p"},
-    {bs:"Falgun 29", add:14249,  bal:408301, s:"p"}
+    {bs:"Mangsir 29",add:-25062, bal:339807, s:"a", note:"Mangsir and early Poush spending"},
+    {bs:"Poush 29",  add:37420,  bal:377227, s:"p", note:"Payday 26,249 + 11,171 incoming"},
+    {bs:"Magh 29",   add:26249,  bal:403476, s:"p"},
+    {bs:"Falgun 29", add:26249,  bal:429725, s:"p"}
   ],
   quests:[
-    {t:"Send Rs 12,257 from NMB to Khalti", d:"Spending until Poush 29"},
-    {t:"Send Rs 2,973 from NMB to eSewa", d:"Electricity, top-ups and donation"},
-    {t:"Send Rs 14,747 from NMB to Sanima", d:"Marriage fund"},
-    {t:"Pay the gym Rs 8,000 from NMB", d:"Due now (Poush 2)"},
-    {t:"Pay internet Rs 4,746 from NMB", d:"Early January"},
-    {t:"Pay electricity, top-ups and donation from eSewa", d:"On Saturday, with the cashback codes"},
-    {t:"Pay the credit card in full when the Claude charge posts", d:"From NMB, Rs 3,200 kept for it"},
-    {t:"Save a check-in every night", d:"Stay under the daily limit"}
+    {t:"Pay the gym Rs 8,000 from NMB today", d:"Due today"},
+    {t:"Send Rs 3,400 from NMB to eSewa", d:"eSewa becomes about 3,505"},
+    {t:"Send Rs 5,170 from NMB to Khalti", d:"Khalti becomes about 5,600"},
+    {t:"Pay electricity, water and top-ups from eSewa today", d:"Saturday cashback: BRIGHT2, data packs"},
+    {t:"Pay internet Rs 4,746 from NMB when due", d:"About Poush 18"},
+    {t:"Keep Rs 3,200 in NMB for Claude", d:"Pay the card in full, no other card use"},
+    {t:"Leave the stock money in Siddhartha", d:"It now covers the May fee"},
+    {t:"Spend at most Rs 300 a day from Khalti", d:"Save a check-in every night"}
   ],
   education:[ // d paid · f money ready · o to save
-    {due:"Nov 26",s:"d"},{due:"Feb 27",s:"f"},{due:"May 27",s:"o"},{due:"Aug 27",s:"o"},
+    {due:"Nov 26",s:"d"},{due:"Feb 27",s:"f"},{due:"May 27",s:"f"},{due:"Aug 27",s:"o"},
     {due:"Nov 27",s:"o"},{due:"Feb 28",s:"o"},{due:"May 28",s:"o"}
   ],
   reserves:[
-    {k:"Final bonus", d:"Arrives in Baisakh", v:56000, c:"--ochre"},
-    {k:"Chaitra salary", d:"After the deadline", v:14249, c:"--celadon"}
+    {k:"Friend's repayment", d:"Expected in Chaitra", v:10000, c:"--lilac"},
+    {k:"Chaitra salary", d:"After the deadline", v:26249, c:"--celadon"},
+    {k:"Final bonus", d:"Arrives in Baisakh", v:56000, c:"--ochre"}
   ],
   accounts:[
-    {k:"NMB Bank", d:"Gym, internet and Claude this cycle", v:15946, c:"--indigo", a:"NM"},
-    {k:"Sanima", d:"Marriage fund", v:353554, c:"--cobalt", a:"SA"},
-    {k:"Siddhartha", d:"Education", v:36433, c:"--celadon", a:"SI"},
-    {k:"Khalti", d:"Spending only", v:12257, c:"--ochre", a:"KH"},
+    {k:"NMB Bank", d:"Internet, Claude and a buffer", v:11291, c:"--indigo", a:"NM"},
+    {k:"Sanima", d:"Marriage fund (+11,171 incoming)", v:339807, c:"--cobalt", a:"SA"},
+    {k:"Siddhartha", d:"Feb and May fees", v:73111, c:"--celadon", a:"SI"},
+    {k:"Khalti", d:"Spending only", v:5601, c:"--ochre", a:"KH"},
     {k:"Manjushree", d:"Festival hedge", v:189, c:"--salmon", a:"MJ"},
-    {k:"eSewa", d:"Bills and donation", v:2973, c:"--olive", a:"ES"}
+    {k:"eSewa", d:"Bills and donation", v:3505, c:"--olive", a:"ES"}
   ]
 };
 
@@ -472,6 +473,7 @@ const DAILY = {
     {id:"elec",   k:"Electricity",     v:1843,  from:"es"},
     {id:"top",    k:"Mobile top-ups",  v:500,   from:"es"},
     {id:"don",    k:"Donation 1%",     v:630,   from:"es",  cycles:[1,2,3,4,5]},
+    {id:"water",  k:"Water",           v:500,   from:"es",  cycles:[1,2,3,4,5]},
     {id:"cc",     k:"Credit card",     v:18000, from:"san", cycles:[0]},
     {id:"claude", k:"Claude",          v:3200,  from:"nmb", cycles:[1,2,3,4,5]},
     {id:"gym",    k:"Gym",             v:8000,  from:"nmb", cycles:[1,4]},
@@ -480,12 +482,12 @@ const DAILY = {
   accounts:[
     {id:"kh",  k:"Khalti",     c:"--ochre",   floor:null,   note:"Spending only", main:true},
     {id:"nmb", k:"NMB Bank",   c:"--indigo",  floor:"bills",note:"EMI, gym, internet, card"},
-    {id:"san", k:"Sanima",     c:"--cobalt",  floor:353554, note:"Marriage fund. Never spend."},
-    {id:"sid", k:"Siddhartha", c:"--celadon", floor:36000,  note:"Education fees only"},
+    {id:"san", k:"Sanima",     c:"--cobalt",  floor:339807, note:"Marriage fund. Never spend."},
+    {id:"sid", k:"Siddhartha", c:"--celadon", floor:72000,  note:"Feb and May fees"},
     {id:"mj",  k:"Manjushree", c:"--salmon",  floor:null,   note:"Festival hedge"},
     {id:"es",  k:"eSewa",      c:"--olive",   floor:"bills",note:"Bills and donation only"}
   ],
-  start:{kh:12257,nmb:15946,san:353554,sid:36433,mj:189,es:2973}
+  start:{kh:5601,nmb:19291,san:339807,sid:73111,mj:189,es:3505}
 };
 
 /* ======================= SYNC SETTINGS (Firebase) =======================
@@ -695,12 +697,12 @@ $("tiles").innerHTML=D.education.map((e,i)=>`<div class="tile ${e.s==="o"?"":e.s
 $("eNote").textContent=`${D.education.filter(e=>e.s!=="o").length} of ${D.education.length} covered`;
 (function(){const FEE=36000,open=D.education.filter(e=>e.s==="o"),next=D.education.find(e=>e.s!=="d");
   const r=(k,v)=>`<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
-  $("eSum").innerHTML=r("Next fee",next?`${next.due} · ${f(FEE)}`:"All paid")+r("Fees still to save",f(open.length*FEE))+r("Monthly saving from Magh",f(12000));})();
+  $("eSum").innerHTML=r("Next fee",next?`${next.due} · ${f(FEE)}`:"All paid")+r("Fees still to save",f(open.length*FEE))+r("Next saving starts","Baisakh, for Aug");})();
 const lrow=(sw,k,d,v,extra="")=>`<div class="row"><div class="l">${sw}<div><div class="k">${k}${extra}</div><div class="d">${d}</div></div></div><div class="v">${v}</div></div>`;
 $("reserves").innerHTML=D.reserves.map(r=>lrow(`<span class="sw" style="background:var(${r.c});height:30px"></span>`,r.k,r.d,f(r.v))).join("");
 $("outlook").textContent="Rs "+f(P[N-1].bal+D.reserves.reduce((a,b)=>a+b.v,0));
 $("log").innerHTML=P.map((p,i)=>lrow(`<span class="sqr" style="background:var(${PALETTE[i%PALETTE.length]})">${String(i+1).padStart(2,"0")}</span>`,
-  p.bs,p.add<0?`− ${f(-p.add)} · ${p.note||"withdrawn"}`:`+ ${f(p.add)} to marriage fund`,f(p.bal),`<span class="tag ${p.s}">${p.s==="a"?"Actual":"Plan"}</span>`)).join("");
+  p.bs,p.add<0?`− ${f(-p.add)} · ${p.note||"withdrawn"}`:`+ ${f(p.add)} ${p.note?"· "+p.note:"to marriage fund"}`,f(p.bal),`<span class="tag ${p.s}">${p.s==="a"?"Actual":"Plan"}</span>`)).join("");
 $("accounts").innerHTML=D.accounts.map(a=>lrow(`<span class="sqr" style="background:var(${a.c})">${a.a}</span>`,a.k,a.d,f(a.v))).join("");
 $("accDate").textContent=D.updatedBS;
 
